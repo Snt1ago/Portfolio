@@ -40,7 +40,7 @@ const Navigation = ({ activeSection, personalData }) => {
               SI
             </div>
             <span className="font-outfit font-bold text-tiburon-50 text-lg hidden sm:block">
-              {personalData.name.split(" ")[0]}
+              {personalData.name}
             </span>
           </button>
 

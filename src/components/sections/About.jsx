@@ -1,29 +1,18 @@
 // components/sections/About.jsx
 import React from "react";
-import { Globe, Code, Paintbrush, Calendar } from "lucide-react";
+import {
+  Globe,
+  Code,
+  Paintbrush,
+  Calendar,
+  Laptop,
+  Wrench,
+} from "lucide-react";
 import SkillBadge from "../ui/SkillBadge.jsx";
+import { portfolioData } from "../../data/portfolioData.js";
 
 const About = ({ skills, isVisible }) => {
-  const skillCategories = [
-    {
-      title: "Frontend",
-      icon: Globe,
-      skills: skills.frontend,
-      variant: "primary",
-    },
-    {
-      title: "Herramientas",
-      icon: Code,
-      skills: skills.backend,
-      variant: "secondary",
-    },
-    {
-      title: "Diseño",
-      icon: Paintbrush,
-      skills: skills.tools,
-      variant: "tertiary",
-    },
-  ];
+  const { personal } = portfolioData;
 
   return (
     <section id="about" className="relative py-24 overflow-hidden">
@@ -40,84 +29,115 @@ const About = ({ skills, isVisible }) => {
               Sobre Mí
             </span>
             <h2 className="text-3xl sm:text-4xl font-outfit font-bold text-tiburon-50 mb-4">
-              Desarrollador <span className="text-gradient">apasionado</span>
+              Biografía y <span className="text-gradient">Habilidades</span>
             </h2>
           </div>
 
           {/* Content grid */}
-          <div className="grid lg:grid-cols-5 gap-10 items-start">
-            {/* Bio — 3 cols */}
-            <div className="lg:col-span-3 space-y-6">
+          <div className="grid lg:grid-cols-12 gap-12 items-start">
+            {/* Bio & Image - 5 cols */}
+            <div className="lg:col-span-5 space-y-8">
+              {/* Profile Image card */}
+              <div className="relative group">
+                <div className="absolute -inset-1 bg-gradient-to-r from-stratos-500 to-clover-500 rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+                <div className="relative glass rounded-2xl overflow-hidden aspect-square flex items-center justify-center">
+                  <img
+                    src={personal.avatar}
+                    alt={personal.name}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-tiburon-950/60 to-transparent opacity-60"></div>
+                </div>
+              </div>
+
+              {/* Bio card */}
               <div className="glass rounded-2xl p-8">
                 <h3 className="text-xl font-outfit font-bold text-tiburon-50 mb-4">
-                  Creando interfaces que importan
+                  Desarrollador enfocado en innovación
                 </h3>
-                <p className="text-tiburon-300 leading-relaxed mb-4">
-                  Soy Santiago Icasuriaga, un desarrollador web front-end. Me
-                  especializo en crear interfaces web modernas, responsive y
-                  centradas en la experiencia del usuario.
-                </p>
-                <p className="text-tiburon-300 leading-relaxed mb-6">
-                  Mi enfoque combina diseño visual atractivo con código limpio y
-                  optimizado. Cada proyecto que desarrollo prioriza el SEO,
-                  rendimiento, la usabilidad y la accesibilidad.
+                <p className="text-tiburon-300 leading-relaxed mb-4 text-sm">
+                  Soy Santiago Icasuriaga, un desarrollador web front-end con
+                  base en Uruguay. Me apasiona transformar ideas complejas en
+                  interfaces web intuitivas, modernas y altamente optimizadas.
                 </p>
                 <div className="flex items-center gap-3 text-clover-400">
                   <Calendar size={18} />
                   <span className="text-sm font-medium">
-                    Disponible para nuevos proyectos
+                    Disponible para nuevos desafíos
                   </span>
                 </div>
               </div>
-
-              {/* Stats */}
-              <div className="grid grid-cols-3 gap-4">
-                {[
-                  // { number: "10+", label: "Proyectos" },
-                  { number: "100%", label: "Responsive" },
-                  { number: "4+", label: "Años aprendiendo" },
-                ].map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="glass rounded-xl p-4 text-center"
-                  >
-                    <div className="text-2xl font-outfit font-bold text-gradient">
-                      {stat.number}
-                    </div>
-                    <div className="text-xs text-tiburon-400 mt-1">
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
             </div>
 
-            {/* Skills — 2 cols */}
-            <div className="lg:col-span-2 space-y-6">
-              {skillCategories.map((category) => {
-                const IconComponent = category.icon;
-                return (
-                  <div key={category.title} className="glass rounded-2xl p-6">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="p-2 rounded-lg bg-tiburon-800">
-                        <IconComponent size={18} className="text-tiburon-200" />
-                      </div>
-                      <h4 className="text-sm font-semibold text-tiburon-200 uppercase tracking-wider">
-                        {category.title}
-                      </h4>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {category.skills.map((skill) => (
-                        <SkillBadge
-                          key={skill}
-                          skill={skill}
-                          variant={category.variant}
-                        />
-                      ))}
-                    </div>
+            {/* Skills organized - 7 cols */}
+            <div className="lg:col-span-7 space-y-8">
+              {/* Herramientas Block */}
+              <div className="space-y-6">
+                <div className="flex items-center gap-3 border-b border-tiburon-800 pb-3">
+                  <div className="p-2 rounded-lg bg-stratos-500/10">
+                    <Laptop size={20} className="text-stratos-400" />
                   </div>
-                );
-              })}
+                  <h3 className="text-xl font-outfit font-bold text-tiburon-50">
+                    Herramientas
+                  </h3>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-6">
+                  {skills.herramientas.map((group) => (
+                    <div
+                      key={group.category}
+                      className="glass rounded-xl p-5 space-y-4"
+                    >
+                      <h4 className="text-xs font-bold text-stratos-300 uppercase tracking-widest">
+                        {group.category}
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {group.items.map((skill) => (
+                          <SkillBadge
+                            key={skill}
+                            skill={skill}
+                            variant="primary"
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Habilidades Block */}
+              <div className="space-y-6">
+                <div className="flex items-center gap-3 border-b border-tiburon-800 pb-3">
+                  <div className="p-2 rounded-lg bg-clover-500/10">
+                    <Wrench size={20} className="text-clover-400" />
+                  </div>
+                  <h3 className="text-xl font-outfit font-bold text-tiburon-50">
+                    Habilidades
+                  </h3>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-6">
+                  {skills.habilidades.map((group) => (
+                    <div
+                      key={group.category}
+                      className="glass rounded-xl p-5 space-y-4"
+                    >
+                      <h4 className="text-xs font-bold text-clover-300 uppercase tracking-widest">
+                        {group.category}
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {group.items.map((skill) => (
+                          <SkillBadge
+                            key={skill}
+                            skill={skill}
+                            variant="secondary"
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>

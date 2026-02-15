@@ -9,13 +9,55 @@ export const portfolioData = {
     email: "icasuriagadeveloper@gmail.com",
     github: "https://github.com/Snt1ago",
     linkedin: "https://www.linkedin.com/in/santiago-icasuriaga-762360325/",
-    avatar: "/img/avatar.webp",
+    avatar: "/images/1756351964366.png",
   },
 
   skills: {
-    frontend: ["HTML5", "CSS3", "JavaScript", "Tailwind CSS", "React"],
-    backend: ["Node.js", "Git", "GitHub", "VS Code"],
-    tools: ["Figma", "Responsive Design", "SEO", "UX/UI"],
+    herramientas: [
+      {
+        category: "Lenguajes y Frameworks",
+        items: [
+          "JavaScript (ES6+)",
+          "React 19",
+          "Next.js 16+",
+          "HTML5 / CSS3",
+          "Tailwind CSS v4",
+          "Node.js",
+        ],
+      },
+      {
+        category: "Ecosistema y Librerías",
+        items: [
+          "Zustand",
+          "Prisma ORM",
+          "NextAuth.js",
+          "PayPal API",
+          "Git / GitHub",
+          "Figma",
+          "VS Code",
+        ],
+      },
+    ],
+    habilidades: [
+      {
+        category: "Conceptos Core",
+        items: [
+          "Responsive Design",
+          "UX/UI Design",
+          "SEO",
+          "Performance Optimization",
+        ],
+      },
+      {
+        category: "Metodologías y Extras",
+        items: [
+          "Metodología Scrumban",
+          "Metodologías Ágiles",
+          "E-commerce Architecture",
+          "AI Integration",
+        ],
+      },
+    ],
   },
 
   projects: [

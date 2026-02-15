@@ -30,9 +30,7 @@ const Footer = ({ personalData }) => {
                 Santiago Icasuriaga
               </span>
             </div>
-            <p className="text-sm text-tiburon-400">
-              Front-end Developer · Uruguay
-            </p>
+            <p className="text-sm text-tiburon-400">Front-end Developer</p>
           </div>
 
           {/* Center — Nav */}
